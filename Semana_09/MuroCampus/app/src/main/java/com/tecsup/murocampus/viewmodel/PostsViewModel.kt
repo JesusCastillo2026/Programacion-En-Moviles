@@ -18,6 +18,8 @@ class PostsViewModel(private val repo: PostRepository) : ViewModel() {
     val lista = _lista.asStateFlow()
     private val _usuarioFiltro = MutableStateFlow<Int?>(null)
     val usuarioFiltro = _usuarioFiltro.asStateFlow()
+    private val _busqueda = MutableStateFlow("")
+    val busqueda = _busqueda.asStateFlow()
 
     data class DetalleUi(val post: Post, val comentarios: List<Comentario>)
     private val _detalle = MutableStateFlow<UiState<DetalleUi>>(UiState.Error("Selecciona una publicación."))
@@ -26,6 +28,8 @@ class PostsViewModel(private val repo: PostRepository) : ViewModel() {
 
     private val _resultadoCrear = MutableStateFlow<UiState<Post>?>(null)
     val resultadoCrear = _resultadoCrear.asStateFlow()
+    private val _resultadoBorrar = MutableStateFlow<UiState<Unit>?>(null)
+    val resultadoBorrar = _resultadoBorrar.asStateFlow()
 
     init { cargar() }
 
@@ -43,6 +47,10 @@ class PostsViewModel(private val repo: PostRepository) : ViewModel() {
         if (_usuarioFiltro.value == userId) return
         _usuarioFiltro.value = userId
         cargar()
+    }
+
+    fun buscar(texto: String) {
+        _busqueda.value = texto
     }
 
     fun abrir(id: Int) {
@@ -80,4 +88,13 @@ class PostsViewModel(private val repo: PostRepository) : ViewModel() {
     }
 
     fun limpiarResultadoCrear() { _resultadoCrear.value = null }
+
+    fun borrar(id: Int) {
+        viewModelScope.launch {
+            _resultadoBorrar.value = UiState.Cargando
+            repo.borrar(id)
+                .onSuccess { _resultadoBorrar.value = UiState.Exito(Unit) }
+                .onFailure { _resultadoBorrar.value = UiState.Error(mensajeDe(it)) }
+        }
+    }
 }
