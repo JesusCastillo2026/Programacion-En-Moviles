@@ -1,10 +1,11 @@
 # Semana 14 · Hilos en Android
 
-Laboratorio de Kotlin y Jetpack Compose con `CentroTareas`. La entrega separa la versión de clase en `main` y la ampliación visual y funcional en `mejora-ia`.
+`CentroTareas` implementa el laboratorio de concurrencia con Kotlin, Jetpack Compose y MVVM + Repository.
 
 - Proyecto Android: [`CentroTareas`](CentroTareas/)
-- Guía de ejecución, arquitectura, reflexión y capturas de `main`: [`CentroTareas/README.md`](CentroTareas/README.md)
-- Registro detallado de los 12 casos de aceptación: [`CentroTareas/PRUEBAS_ACEPTACION.md`](CentroTareas/PRUEBAS_ACEPTACION.md)
-- Informe PDF conjunto de las dos versiones: [`Informe_Laboratorio_14_CentroTareas.pdf`](Informe_Laboratorio_14_CentroTareas.pdf)
+- Guía, arquitectura, instrucciones y registro de la versión base: [`CentroTareas/README.md`](CentroTareas/README.md)
+- Pruebas manuales en el emulador: [`CentroTareas/PRUEBAS_ACEPTACION.md`](CentroTareas/PRUEBAS_ACEPTACION.md)
+- Registro de indicaciones de la versión ampliada: [`CentroTareas/PROMPTS.md`](CentroTareas/PROMPTS.md)
+- Informe con las dos variantes y capturas auténticas del emulador: [`Informe_Laboratorio_14_CentroTareas.pdf`](Informe_Laboratorio_14_CentroTareas.pdf)
 
-La rama `main` mantiene el ejercicio base y la apariencia azul de la guía. La rama `mejora-ia` conserva las funciones del laboratorio y añade progreso del cálculo de primos, historial local, reintentos y límite de tiempo, además del rediseño oscuro.
+`main` refleja las actividades y el orden visual de la guía. `mejora-ia` conserva los ejercicios y añade un panel que ejecuta cuatro trabajos independientes a la vez, con progreso, cancelación y reintentos por tarea, además de comparación explicada, registro de actividad e historial persistente.

@@ -31,16 +31,22 @@ class AvisosViewModel(private val repo: AvisosRepository) : ViewModel() {
     private val _escuchandoAvion = MutableStateFlow(false)
     val escuchandoAvion = _escuchandoAvion.asStateFlow()
 
+    private val _escuchandoCargador = MutableStateFlow(false)
+    val escuchandoCargador = _escuchandoCargador.asStateFlow()
     private val _faltan = MutableStateFlow<Int?>(null)
     val faltan = _faltan.asStateFlow()
     private var trabajo: Job? = null
 
     val avisos = repo.avisos
-    private val ids = AtomicInteger(1)
+    private val ids = AtomicInteger((System.currentTimeMillis() % Int.MAX_VALUE).toInt())
 
     fun permisoRespondido(concedido: Boolean) {
         _permiso.value = if (concedido) PermisoUi.Concedido else PermisoUi.Denegado
         if (concedido) _mensaje.value = null
+    }
+
+    fun limpiarHistorial() {
+        viewModelScope.launch { repo.limpiarHistorial() }
     }
 
     fun noSePudoMostrar() {
@@ -81,6 +87,17 @@ class AvisosViewModel(private val repo: AvisosRepository) : ViewModel() {
             )
         }
     }
+    fun cambiarEscuchaCargador(valor: Boolean) {
+        _escuchandoCargador.value = valor
+    }
+
+    fun alCambiarCargador(conectado: Boolean) {
+        viewModelScope.launch {
+            registrarYEmitir(
+                crearAviso("Cargador", if (conectado) "Conectado" else "Desconectado", Origen.CARGADOR)
+            )
+        }
+    }
     fun cancelarRecordatorio() {
         trabajo?.cancel()
     }
@@ -95,7 +112,13 @@ class AvisosViewModel(private val repo: AvisosRepository) : ViewModel() {
         titulo = titulo,
         texto = texto,
         origen = origen,
-        hora = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
+        hora = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date()),
+        urgente = origen == Origen.RECORDATORIO
     )
 }
+
+
+
+
+
 

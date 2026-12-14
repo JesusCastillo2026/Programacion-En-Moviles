@@ -18,3 +18,7 @@ Entorno: emulador Pixel 8 API 37.2, orientación vertical, 19 de noviembre de 20
 | 12 | Revisar APIs prohibidas en fuentes Kotlin | Búsqueda en el código final sin coincidencias. | Aprobada |
 
 Las capturas de pantalla completas están en `docs/capturas`. El registro de Logcat está en `logcat-hilo-main.txt`.
+
+## Repetición en mejora-ia
+
+Antes de la renovación visual más reciente, se comprobaron en Pixel 8 API 37.2 el progreso y contador interactivos, cancelación, cálculo de primos con avance, cargas secuencial y concurrente, error simulado y recuperación mediante reintento. La versión actual incorpora un panel para cuatro trabajos independientes y reorganiza la tipografía y los controles. El 20 de noviembre de 2026, `:app:assembleDebug` terminó correctamente con JDK 21. No se han repetido pruebas unitarias ni una inspección manual en el emulador después de estos cambios; las capturas históricas de `docs/capturas` corresponden a la interfaz anterior.
