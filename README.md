@@ -31,6 +31,7 @@ Así, al cambiar de rama se ve el proyecto de esa versión sin carpetas duplicad
 | [14](Semana_14/README.md) | CentroTareas: concurrencia con corrutinas y tareas en segundo plano | Disponible |
 | [15](Semana_15/README.md) | AvisosCampus: notificaciones locales y BroadcastReceiver | Disponible |
 | [16](Semana_16/README.md) | Semana reservada para la siguiente entrega | Pendiente |
+| [17](Semana_17/README.md) | TECSUP Store: DropdownMenu contextual y Navigation Drawer | Disponible |
 
 ## Abrir un proyecto
 
