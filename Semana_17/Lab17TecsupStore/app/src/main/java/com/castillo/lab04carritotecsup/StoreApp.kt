@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material3.Badge
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
@@ -98,7 +99,7 @@ fun StoreApp() {
         ModalNavigationDrawer(
             drawerState = drawerState,
             drawerContent = {
-                AppDrawer(route) { destination ->
+                AppDrawer(route, state.totalFavoritos) { destination ->
                     routeName = destination.name
                     scope.launch { drawerState.close() }
                 }
@@ -186,7 +187,7 @@ fun StoreApp() {
 
 /** Drawer de alcance global. El badge se deriva de favoritos; no tiene contador duplicado. */
 @Composable
-fun AppDrawer(route: StoreRoute, onNavigate: (StoreRoute) -> Unit) {
+fun AppDrawer(route: StoreRoute, favoriteCount: Int, onNavigate: (StoreRoute) -> Unit) {
     ModalDrawerSheet {
         Column(Modifier.fillMaxWidth().padding(22.dp)) {
             Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer) {
@@ -209,6 +210,11 @@ fun AppDrawer(route: StoreRoute, onNavigate: (StoreRoute) -> Unit) {
             NavigationDrawerItem(
                 label = { Text(destination.titulo) },
                 icon = { Icon(icon, contentDescription = null) },
+                badge = {
+                    if (destination == StoreRoute.FAVORITOS && favoriteCount > 0) {
+                        Badge { Text(favoriteCount.toString()) }
+                    }
+                },
                 selected = route == destination,
                 onClick = { onNavigate(destination) },
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp)
