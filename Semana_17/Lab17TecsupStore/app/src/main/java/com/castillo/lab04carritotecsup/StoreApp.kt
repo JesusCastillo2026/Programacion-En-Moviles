@@ -52,13 +52,13 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
 private val StoreColors = lightColorScheme(
-    primary = Color(0xFF185C55),
+    primary = Color(0xFF602A83),
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFD3F1E8),
-    secondary = Color(0xFF395A96),
-    background = Color(0xFFF5F8F7),
+    primaryContainer = Color(0xFFF0E6F6),
+    secondary = Color(0xFF8556A5),
+    background = Color(0xFFFAF8FC),
     surface = Color.White,
-    surfaceVariant = Color(0xFFEAF1EF)
+    surfaceVariant = Color(0xFFF2EDF5)
 )
 
 /** Rutas pequeñas y estables para las cuatro secciones pedidas por el laboratorio. */
