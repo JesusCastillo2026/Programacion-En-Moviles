@@ -1,15 +1,15 @@
 # Programación en Móviles
 
-Repositorio académico de **Jesús Castillo Sumire** para el curso de Programación en Móviles de **TECSUP**. Reúne laboratorios, tareas y proyectos Android organizados por semana, con sus fuentes y guías para abrirlos en Android Studio.
+Repositorio académico del curso de Programación en Móviles de TECSUP. Contiene laboratorios, tareas y proyectos Android organizados por semana, con sus fuentes y guías para abrirlos en Android Studio.
 
-## Navegación del repositorio
+## Navegación
 
-Cada entrega está dentro de `Semana_XX/`. Cuando un trabajo tiene dos versiones, ambas usan la misma ruta de proyecto en sus respectivas ramas:
+Cada entrega se encuentra dentro de `Semana_XX/`. Cuando una actividad tiene más de una versión, puedes cambiar de rama para revisar cada variante:
 
-- `main`: versión base del trabajo.
-- `mejora-ia`: versión ampliada del mismo trabajo, cuando corresponde.
+- `main`: versión base.
+- `mejora-ia`: versión ampliada, cuando corresponde.
 
-Así, al cambiar de rama se ve el proyecto de esa versión sin carpetas duplicadas `R1-SinIA` o `R2-ConIA`. Las tareas independientes permanecen en su propia carpeta, por ejemplo `Tarea` o `evaluativa`.
+Las versiones del mismo proyecto conservan la misma ruta en ambas ramas. Las tareas independientes permanecen en sus carpetas respectivas.
 
 ## Índice de semanas
 
@@ -31,24 +31,22 @@ Así, al cambiar de rama se ve el proyecto de esa versión sin carpetas duplicad
 | [14](Semana_14/README.md) | CentroTareas: concurrencia con corrutinas y tareas en segundo plano | Disponible |
 | [15](Semana_15/README.md) | AvisosCampus: notificaciones locales y BroadcastReceiver | Disponible |
 | [16](Semana_16/README.md) | Semana reservada para la siguiente entrega | Pendiente |
-| [17](Semana_17/README.md) | TECSUP Store: DropdownMenu contextual y Navigation Drawer | Disponible |
+| [17](Semana_17/README.md) | TECSUP Store: menú contextual y navegación lateral | Disponible |
 
 ## Abrir un proyecto
 
-1. Clona el repositorio y selecciona la rama que quieras revisar (`main` o `mejora-ia`).
+1. Clona el repositorio y selecciona la rama que deseas revisar.
 2. Abre Android Studio y elige **Open**.
 3. Selecciona la carpeta del proyecto indicada en el README de la semana; debe contener `settings.gradle` o `settings.gradle.kts`.
-4. Espera la sincronización de Gradle y ejecuta la configuración `app` cuando el proyecto la incluya.
+4. Espera la sincronización de Gradle y ejecuta la configuración `app`, cuando esté disponible.
 
-Cada aplicación conserva su configuración Gradle y sus recursos dentro de su propia carpeta. Algunas entregas usan datos de demostración locales; revisa el README del proyecto para conocer sus requisitos y alcance.
+Cada aplicación conserva su configuración Gradle y sus recursos dentro de su carpeta. Algunas entregas utilizan datos locales de demostración; consulta el README del proyecto para conocer sus requisitos.
 
-## Tecnologías del curso
+## Tecnologías
 
 Kotlin · Android Studio · Jetpack Compose · Material 3 · Navigation Compose · Room · Firebase · Git y GitHub
 
 ---
 
-**Autor:** Jesús Castillo Sumire<br>
+**Autor:** Jesús Castillo Sumire  
 **Institución:** TECSUP · **Curso:** Programación en Móviles
-
-
